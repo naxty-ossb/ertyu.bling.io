@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notepad with Custom Backgrounds</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Notepad with Custom Backgrounds</h1>
+        </header>
+
+        <!-- Menu Bar -->
+        <nav class="menu-bar">
+            <div class="menu">
+                <button class="menu-btn">File ▼</button>
+                <div class="menu-content">
+                    <a href="#" onclick="addNewTab()">New Tab</a>
+                    <a href="#" onclick="openFile()">Open</a>
+                    <a href="#" onclick="saveFile()">Save</a>
+                    <a href="#" onclick="saveFileAs()">Save As</a>
+                    <hr>
+                    <a href="#" onclick="closeTab()">Close Tab</a>
+                    <hr>
+                    <a href="#" onclick="exitApp()">Exit</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <button class="menu-btn">Edit ▼</button>
+                <div class="menu-content">
+                    <a href="#" onclick="cutText()">Cut</a>
+                    <a href="#" onclick="copyText()">Copy</a>
+                    <a href="#" onclick="pasteText()">Paste</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <button class="menu-btn">Format ▼</button>
+                <div class="menu-content">
+                    <a href="#" onclick="openFontDialog()">Font</a>
+                    <a href="#" onclick="openFontColorPicker()">Font Color</a>
+                    <hr>
+                    <a href="#" onclick="openBackgroundDialog()">Background Pattern</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button class="tool-btn" onclick="addNewTab()" title="New Tab">New Tab</button>
+            <button class="tool-btn" onclick="openFile()" title="Open">Open</button>
+            <button class="tool-btn" onclick="saveFile()" title="Save">Save</button>
+            <button class="tool-btn" onclick="openFontDialog()" title="Font">Font</button>
+            <button class="tool-btn" onclick="openBackgroundDialog()" title="Background Pattern">BG Pattern</button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <div class="tabs" id="tabs"></div>
+            <div class="tab-content" id="tabContent"></div>
+        </div>
+    </div>
+
+    <!-- Font Dialog -->
+    <div id="fontDialog" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFontDialog()">&times;</span>
+            <h2>Change Font</h2>
+            <div class="form-group">
+                <label for="fontFamily">Font Family:</label>
+                <select id="fontFamily">
+                    <option>Arial</option>
+                    <option>Georgia</option>
+                    <option>Times New Roman</option>
+                    <option>Courier New</option>
+                    <option>Verdana</option>
+                    <option>Comic Sans MS</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="fontSize">Font Size:</label>
+                <input type="number" id="fontSize" min="8" max="72" value="14">
+            </div>
+            <div class="form-group">
+                <label for="fontBold">
+                    <input type="checkbox" id="fontBold"> Bold
+                </label>
+                <label for="fontItalic">
+                    <input type="checkbox" id="fontItalic"> Italic
+                </label>
+            </div>
+            <button class="btn-primary" onclick="applyFont()">Apply</button>
+        </div>
+    </div>
+
+    <!-- Font Color Picker -->
+    <div id="colorDialog" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeColorDialog()">&times;</span>
+            <h2>Choose Font Color</h2>
+            <div class="form-group">
+                <input type="color" id="colorPicker" value="#000000">
+            </div>
+            <button class="btn-primary" onclick="applyFontColor()">Apply</button>
+        </div>
+    </div>
+
+    <!-- Background Pattern Dialog -->
+    <div id="backgroundDialog" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBackgroundDialog()">&times;</span>
+            <h2>Select Background Pattern</h2>
+            <div class="pattern-grid">
+                <div class="pattern-option">
+                    <div class="pattern-preview" id="patternDots"></div>
+                    <button class="btn-pattern" onclick="setPattern('dots')">Dots</button>
+                </div>
+                <div class="pattern-option">
+                    <div class="pattern-preview" id="patternGrid"></div>
+                    <button class="btn-pattern" onclick="setPattern('grid')">Grid</button>
+                </div>
+                <div class="pattern-option">
+                    <div class="pattern-preview" id="patternWaves"></div>
+                    <button class="btn-pattern" onclick="setPattern('waves')">Waves</button>
+                </div>
+                <div class="pattern-option">
+                    <div class="pattern-preview" id="patternCheckerboard"></div>
+                    <button class="btn-pattern" onclick="setPattern('checkerboard')">Checkerboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Input (hidden) -->
+    <input type="file" id="fileInput" style="display:none;" accept=".txt,.md,.log">
+
+    <script src="script.js"></script>
+</body>
+</html>
